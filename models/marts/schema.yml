@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: dim_employee
+    description: "Dimension table with descriptive employee attributes for joining in reports."
+    columns:
+      - name: employee_id
+        description: "Unique identifier for each employee."
+      - name: employee_name
+        description: "Standardized employee full name."
+      - name: department
+        description: "Employee's department."
+      - name: hire_date
+        description: "Date the employee was hired."
+
+  - name: fct_employee_salary
+    description: "Fact table with one row per employee's salary and derived salary band."
+    columns:
+      - name: employee_id
+        description: "Unique identifier for each employee, references dim_employee."
+      - name: department
+        description: "Employee's department."
+      - name: salary
+        description: "Employee's current salary."
+      - name: salary_band
+        description: "Business-rule-derived band: Low (<60000), Medium (60000–80000), High (>80000)."

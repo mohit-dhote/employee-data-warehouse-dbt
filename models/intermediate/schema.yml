@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_department_summary
+    description: "Aggregated department-level summary: employee count, average, max, and min salary."
+    columns:
+      - name: department
+        description: "Department name, standardized to title case."
+      - name: total_employees
+        description: "Count of employees in this department."
+      - name: average_salary
+        description: "Average salary across employees in this department."
+      - name: maximum_salary
+        description: "Highest salary in this department."
+      - name: minimum_salary
+        description: "Lowest salary in this department."

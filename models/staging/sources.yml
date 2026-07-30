@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: raw
+    database: employee_dw
+    schema: raw
+    tables:
+      - name: employee_seed
+        description: "Raw employee data loaded from HR daily feed."
+        columns:
+          - name: employee_id
+            description: "Unique employee identifier."
+          - name: department
+            description: "Employee's department."
+            tests:
+              - accepted_values:
+                #  values: ['Engineering', 'Sales', 'Marketing', 'Finance', 'HR']
+                values: ['Engineering', 'Sales', 'Marketing', 'Finance', 'Hr', 'It']  # updated for bonus task
+
+                
